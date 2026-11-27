@@ -1,0 +1,74 @@
+<div class="ax-shell">
+  <header class="ax-topbar">
+    <div class="ax-topbar-inner">
+      <div class="ax-topbar-left">
+        <a href="/" class="ax-brand">
+          <span class="ax-brand-mark" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <rect x="2" y="2" width="6" height="6" rx="1.5" fill="#3B82F6"/>
+              <rect x="9" y="2" width="6" height="6" rx="1.5" fill="#60A5FA"/>
+              <rect x="16" y="2" width="6" height="6" rx="1.5" fill="#93C5FD"/>
+              <rect x="2" y="9" width="6" height="6" rx="1.5" fill="#60A5FA"/>
+              <rect x="9" y="9" width="6" height="6" rx="1.5" fill="#FFFFFF"/>
+              <rect x="16" y="9" width="6" height="6" rx="1.5" fill="#60A5FA"/>
+              <rect x="2" y="16" width="6" height="6" rx="1.5" fill="#93C5FD"/>
+              <rect x="9" y="16" width="6" height="6" rx="1.5" fill="#60A5FA"/>
+              <rect x="16" y="16" width="6" height="6" rx="1.5" fill="#3B82F6"/>
+            </svg>
+          </span>
+          <span class="ax-brand-text">
+            <strong>Apex Enterprise DXP</strong>
+            <span>Meridian RFP Portal</span>
+          </span>
+        </a>
+        <nav class="ax-nav" aria-label="Main navigation">
+          {{ page.primary_menu }}
+        </nav>
+      </div>
+      <div class="ax-topbar-right">
+        <span class="ax-env-pill">RFP-2026-ENT-048</span>
+        {% if logged_in %}
+          <a href="/admin/content" class="ax-admin-btn">Content Console</a>
+          <a href="/user/logout" class="ax-ghost-btn">Sign Out</a>
+        {% else %}
+          <a href="/user/login" class="ax-admin-btn">Executive Sign In</a>
+        {% endif %}
+      </div>
+    </div>
+  </header>
+
+  {% if not is_front %}
+    <div class="ax-subbar">
+      <div class="ax-container ax-subbar-inner">
+        <div class="ax-breadcrumb">
+          <a href="/">Executive Overview</a>
+          <span aria-hidden="true">/</span>
+          <span>Meridian RFP Evaluation Portal</span>
+        </div>
+      </div>
+    </div>
+  {% endif %}
+
+  <main class="ax-main">
+    <div class="ax-container">
+      {% if page.highlighted %}
+        <div class="ax-messages">{{ page.highlighted }}</div>
+      {% endif %}
+      {{ page.content }}
+    </div>
+  </main>
+
+  <footer class="ax-footer">
+    <div class="ax-container ax-footer-inner">
+      <div>
+        <strong>Apex Digital Experience Platform</strong> · Enterprise RFP Evaluation Environment
+      </div>
+      <div class="ax-footer-links">
+        <a href="/references">Client References</a>
+        <a href="/rfp-matrix">Compliance Matrix</a>
+        <a href="/briefs">Solution Briefs</a>
+        <a href="/jsonapi/node/client_reference">Headless JSON:API</a>
+      </div>
+    </div>
+  </footer>
+</div>

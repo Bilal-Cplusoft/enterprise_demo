@@ -20,6 +20,7 @@ RUN composer require --no-interaction --update-no-dev --optimize-autoloader \
     drupal/pathauto
 
 COPY modules/custom/apex_rfp /opt/drupal/web/modules/custom/apex_rfp
+COPY themes/custom/apex_theme /opt/drupal/web/themes/custom/apex_theme
 COPY docker/settings.local.php /opt/docker/settings.local.php
 COPY docker/seed.php /opt/docker/seed.php
 COPY docker/entrypoint.sh /opt/docker/entrypoint.sh
@@ -33,8 +34,8 @@ RUN chmod +x /opt/docker/entrypoint.sh \
     --account-name="admin" \
     --account-pass="ApexAdmin!2026" \
     --account-mail="admin@apex-portal.local" \
-  && /opt/drupal/vendor/bin/drush theme:enable gin olivero -y \
-  && /opt/drupal/vendor/bin/drush config:set system.theme default olivero -y \
+  && /opt/drupal/vendor/bin/drush theme:enable gin apex_theme -y \
+  && /opt/drupal/vendor/bin/drush config:set system.theme default apex_theme -y \
   && /opt/drupal/vendor/bin/drush config:set system.theme admin gin -y \
   && /opt/drupal/vendor/bin/drush config:set gin.settings preset_accent_color blue -y \
   && /opt/drupal/vendor/bin/drush config:set gin.settings enable_darkmode "1" -y \

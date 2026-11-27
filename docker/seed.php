@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use Drupal\block\Entity\Block;
 use Drupal\field\Entity\FieldConfig;
 use Drupal\field\Entity\FieldStorageConfig;
 use Drupal\menu_link_content\Entity\MenuLinkContent;
@@ -467,3 +468,21 @@ foreach ($menuLinks as $link) {
   ->set('slogan', 'Enterprise CMS & RFP Reference Portal')
   ->set('page.front', '/overview')
   ->save();
+
+$themeBlocks = [
+  ['id' => 'apex_theme_main_menu', 'plugin' => 'system_menu_block:main', 'region' => 'primary_menu', 'weight' => 0, 'settings' => ['label' => 'Main navigation', 'label_display' => '0', 'level' => 1, 'depth' => 1]],
+  ['id' => 'apex_theme_messages', 'plugin' => 'system_messages_block', 'region' => 'highlighted', 'weight' => 0, 'settings' => ['label' => 'Status messages', 'label_display' => '0']],
+  ['id' => 'apex_theme_content', 'plugin' => 'system_main_block', 'region' => 'content', 'weight' => 0, 'settings' => ['label' => 'Main page content', 'label_display' => '0']],
+];
+foreach ($themeBlocks as $tb) {
+  if (!Block::load($tb['id'])) {
+    Block::create([
+      'id' => $tb['id'],
+      'theme' => 'apex_theme',
+      'plugin' => $tb['plugin'],
+      'region' => $tb['region'],
+      'weight' => $tb['weight'],
+      'settings' => $tb['settings'],
+    ])->save();
+  }
+}

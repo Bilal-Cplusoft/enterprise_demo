@@ -58,41 +58,42 @@ class PortalController extends ControllerBase {
     $portalType = Html::escape($this->fieldVal($node, 'field_portal_type'));
     $platform = Html::escape($this->fieldVal($node, 'field_platform'));
     $sla = Html::escape($this->fieldVal($node, 'field_uptime_sla', '99.98%'));
-    $users = Html::escape($this->fieldVal($node, 'field_users_served'));
     $metric1Val = Html::escape($this->fieldVal($node, 'field_metric_one_value'));
     $metric1Lbl = Html::escape($this->fieldVal($node, 'field_metric_one_label'));
     $metric2Val = Html::escape($this->fieldVal($node, 'field_metric_two_value'));
     $metric2Lbl = Html::escape($this->fieldVal($node, 'field_metric_two_label'));
     $summary = Html::escape(strip_tags($this->fieldVal($node, 'body')));
-    if (strlen($summary) > 155) {
-      $summary = substr($summary, 0, 152) . '...';
-    }
+
     $caps = $this->termNames($node, 'field_capabilities');
     $capHtml = '';
-    foreach (array_slice($caps, 0, 4) as $cap) {
-      $capHtml .= '<span class="apex-tag">' . Html::escape($cap) . '</span>';
+    foreach (array_slice($caps, 0, 3) as $cap) {
+      $capHtml .= '<span class="ax-cap-chip">' . Html::escape($cap) . '</span>';
     }
-    $state = $node->isPublished()
-      ? '<span class="apex-badge apex-badge-success">Published</span>'
-      : '<span class="apex-badge apex-badge-warn">In Review</span>';
+    if (count($caps) > 3) {
+      $capHtml .= '<span class="ax-cap-chip">+' . (count($caps) - 3) . '</span>';
+    }
 
-    return '<article class="apex-card">'
+    $state = $node->isPublished()
+      ? '<span class="ax-pill ax-pill-green">Verified</span>'
+      : '<span class="ax-pill ax-pill-amber">In Review</span>';
+
+    return '<article class="ax-card">'
       . '<div>'
-      . '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">'
-      . '<span class="apex-badge apex-badge-info">' . $industry . '</span>' . $state
+      . '<div class="ax-card-top">'
+      . '<span class="ax-pill ax-pill-blue">' . $industry . '</span>' . $state
       . '</div>'
       . '<h3>' . $title . '</h3>'
-      . '<div class="apex-card-meta">' . $portalType . ' · ' . $platform . '</div>'
-      . '<p style="font-size:13px;color:#55576b;margin:0 0 10px;">' . $summary . '</p>'
-      . '<div class="apex-metrics-box">'
-      . '<div><div class="apex-metric-val">' . $metric1Val . '</div><div class="apex-metric-lbl">' . $metric1Lbl . '</div></div>'
-      . '<div><div class="apex-metric-val">' . $metric2Val . '</div><div class="apex-metric-lbl">' . $metric2Lbl . '</div></div>'
+      . '<div class="ax-card-sub">' . $portalType . ' · ' . $platform . '</div>'
+      . '<p class="ax-card-desc">' . $summary . '</p>'
+      . '<div class="ax-metrics-pair">'
+      . '<div><div class="ax-metric-val">' . $metric1Val . '</div><div class="ax-metric-lbl">' . $metric1Lbl . '</div></div>'
+      . '<div><div class="ax-metric-val">' . $metric2Val . '</div><div class="ax-metric-lbl">' . $metric2Lbl . '</div></div>'
       . '</div>'
-      . '<div class="apex-tags">' . $capHtml . '</div>'
+      . '<div class="ax-cap-list">' . $capHtml . '</div>'
       . '</div>'
-      . '<div style="display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid #e2e4ec;font-size:12px;color:#6b6c7e;">'
-      . '<span>SLA: <strong>' . $sla . '</strong> · ' . $users . '</span>'
-      . '<a class="apex-btn" href="' . $url . '">View Case Study</a>'
+      . '<div class="ax-card-foot">'
+      . '<span>Production SLA <strong>' . $sla . '</strong></span>'
+      . '<a class="ax-btn ax-btn-primary" href="' . $url . '">Case Study</a>'
       . '</div>'
       . '</article>';
   }
@@ -105,14 +106,27 @@ class PortalController extends ControllerBase {
 
     $totalScore = 0;
     $oobCount = 0;
+    $catTotals = [];
     foreach ($reqs as $r) {
-      $totalScore += (int) $this->fieldVal($r, 'field_score', '100');
+      $score = (int) $this->fieldVal($r, 'field_score', '100');
+      $totalScore += $score;
       if ($this->fieldVal($r, 'field_compliance_level') === 'Out-of-the-Box') {
         $oobCount++;
       }
+      $cat = $this->termName($r, 'field_rfp_category') ?: 'General';
+      $catTotals[$cat][] = $score;
     }
     $avgCompliance = count($reqs) ? round($totalScore / count($reqs), 1) : 100;
     $oobPct = count($reqs) ? (int) round(($oobCount / count($reqs)) * 100) : 100;
+
+    $domainBarsHtml = '';
+    foreach (array_slice($catTotals, 0, 5, TRUE) as $cat => $scores) {
+      $avg = round(array_sum($scores) / count($scores), 1);
+      $domainBarsHtml .= '<div class="ax-prog-row">'
+        . '<div class="ax-prog-meta"><span>' . Html::escape($cat) . '</span><span>' . $avg . '%</span></div>'
+        . '<div class="ax-prog-track"><div class="ax-prog-fill" style="width:' . $avg . '%"></div></div>'
+        . '</div>';
+    }
 
     $featured = [];
     foreach ($publishedRefs as $ref) {
@@ -129,34 +143,69 @@ class PortalController extends ControllerBase {
       $cardsHtml .= $this->renderReferenceCard($ref);
     }
 
-    $html = '<div class="apex-hero">'
+    $draftCount = count($allRefs) - count($publishedRefs);
+
+    $html = '<section class="ax-hero">'
       . '<div>'
-      . '<span class="apex-hero-eyebrow">RFP-2026-ENT-048 · ENTERPRISE CMS &amp; DXP DEMO</span>'
-      . '<h2>Verified Enterprise CMS Delivery &amp; Referenceable Outcomes</h2>'
-      . '<p>Live Drupal 11 portal backed by SQLite, Content Moderation workflows, RBAC, and Headless JSON:API.</p>'
-      . '<div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;">'
-      . '<a class="apex-btn" href="/references">Explore Client References</a>'
-      . '<a class="apex-btn apex-btn-secondary" href="/rfp-matrix">Inspect RFP Compliance Matrix</a>'
-      . '<a class="apex-btn apex-btn-secondary" href="/jsonapi/node/client_reference">Live JSON:API Feed</a>'
+      . '<span class="ax-hero-eyebrow">RFP-2026-ENT-048 · Meridian Global Evaluation</span>'
+      . '<h1 id="axHeroTitle">Verified Enterprise CMS Delivery &amp; Referenceable Outcomes</h1>'
+      . '<p id="axHeroLead" class="ax-hero-lead">Audited multi-site deployments, zero-trust identity federation, editorial governance workflows, and guaranteed production SLAs across Banking, Healthcare, and Global B2B.</p>'
+      . '<div class="ax-persona-tabs" role="tablist">'
+      . '<button type="button" class="ax-persona-btn active" onclick="axSwitchPersona(this, \'procurement\')">Procurement Committee</button>'
+      . '<button type="button" class="ax-persona-btn" onclick="axSwitchPersona(this, \'cio\')">CIO &amp; Architecture</button>'
+      . '<button type="button" class="ax-persona-btn" onclick="axSwitchPersona(this, \'dx\')">Digital Experience Lead</button>'
+      . '</div>'
+      . '<div class="ax-hero-ctas">'
+      . '<a class="ax-btn ax-btn-white" href="/references">Explore Client References</a>'
+      . '<a class="ax-btn ax-btn-glass" href="/rfp-matrix">Inspect Compliance Matrix</a>'
       . '</div>'
       . '</div>'
-      . '<div class="apex-hero-score">'
-      . '<div style="font-size:11px;text-transform:uppercase;letter-spacing:0.05em;opacity:0.85;">RFP Readiness Score</div>'
-      . '<div class="num">' . $avgCompliance . '%</div>'
-      . '<div style="font-size:12px;opacity:0.9;">' . $oobPct . '% Out-of-the-Box Core</div>'
+      . '<aside class="ax-scorecard">'
+      . '<div class="ax-scorecard-lbl">Overall RFP Readiness</div>'
+      . '<div class="ax-scorecard-num">' . $avgCompliance . '%</div>'
+      . '<ul class="ax-scorecard-list">'
+      . '<li><span>Out-of-the-Box Fit</span><strong>' . $oobPct . '%</strong></li>'
+      . '<li><span>Verified References</span><strong>' . count($publishedRefs) . ' Clients</strong></li>'
+      . '<li><span>Measured Uptime SLA</span><strong>99.98%</strong></li>'
+      . '<li><span>Pending Review Queue</span><strong>' . $draftCount . ' Item</strong></li>'
+      . '</ul>'
+      . '</aside>'
+      . '</section>'
+      . '<section class="ax-kpi-grid">'
+      . '<div class="ax-kpi-card"><div class="ax-kpi-label">Verified References</div><div class="ax-kpi-val">' . count($publishedRefs) . ' / ' . count($allRefs) . '</div><div class="ax-kpi-sub">Banking, Health &amp; B2B</div></div>'
+      . '<div class="ax-kpi-card"><div class="ax-kpi-label">RFP Requirements</div><div class="ax-kpi-val">' . count($reqs) . '</div><div class="ax-kpi-sub">' . $avgCompliance . '% Avg Readiness</div></div>'
+      . '<div class="ax-kpi-card"><div class="ax-kpi-label">Production Uptime</div><div class="ax-kpi-val">99.98%</div><div class="ax-kpi-sub">Active-Active Cloud HA</div></div>'
+      . '<div class="ax-kpi-card"><div class="ax-kpi-label">Solution Briefs</div><div class="ax-kpi-val">' . count($briefs) . '</div><div class="ax-kpi-sub">Architecture &amp; SOC 2</div></div>'
+      . '</section>'
+      . '<section class="ax-two-col">'
+      . '<div class="ax-panel">'
+      . '<div class="ax-panel-head"><h2>Compliance Readiness by Domain</h2><a class="ax-btn ax-btn-outline" href="/rfp-matrix">Full Matrix</a></div>'
+      . $domainBarsHtml
+      . '</div>'
+      . '<div class="ax-panel">'
+      . '<div class="ax-panel-head"><h2>Enterprise Governance &amp; APIs</h2><a class="ax-btn ax-btn-outline" href="/admin/content">Open Console</a></div>'
+      . '<div class="ax-gov-list">'
+      . '<div class="ax-gov-item"><div><strong>Editorial Approval Workflow</strong><span>' . count($publishedRefs) . ' Published · ' . $draftCount . ' In Review (Solstice Telecom)</span></div><span class="ax-pill ax-pill-green">Active</span></div>'
+      . '<div class="ax-gov-item"><div><strong>Role-Based Access Control</strong><span>Site Admin, Executive Reviewer &amp; Proposal Editor</span></div><span class="ax-pill ax-pill-blue">RBAC Ready</span></div>'
+      . '<div class="ax-gov-item"><div><strong>Headless Content Delivery</strong><span>Live JSON:API feed for omnichannel frontends</span></div><a class="ax-pill ax-pill-slate" href="/jsonapi/node/client_reference" style="text-decoration:none;">Inspect API</a></div>'
       . '</div>'
       . '</div>'
-      . '<div class="apex-kpi-grid">'
-      . '<div class="apex-kpi-card"><div class="apex-kpi-label">Verified References</div><div class="apex-kpi-value">' . count($publishedRefs) . ' / ' . count($allRefs) . '</div><div class="apex-kpi-sub">Banking, Health, B2B &amp; Public Sector</div></div>'
-      . '<div class="apex-kpi-card"><div class="apex-kpi-label">RFP Requirements Mapped</div><div class="apex-kpi-value">' . count($reqs) . '</div><div class="apex-kpi-sub">' . $avgCompliance . '% Average Compliance Score</div></div>'
-      . '<div class="apex-kpi-card"><div class="apex-kpi-label">Production Uptime SLA</div><div class="apex-kpi-value">99.98%</div><div class="apex-kpi-sub">Containerized HA Architecture</div></div>'
-      . '<div class="apex-kpi-card"><div class="apex-kpi-label">Solution Briefs</div><div class="apex-kpi-value">' . count($briefs) . '</div><div class="apex-kpi-sub">Architecture, SOC 2 &amp; Migration</div></div>'
+      . '</section>'
+      . '<div class="ax-section-head">'
+      . '<h2>Featured Enterprise Client References</h2>'
+      . '<a class="ax-btn ax-btn-outline" href="/references">View All ' . count($allRefs) . ' References</a>'
       . '</div>'
-      . '<div class="apex-section-head">'
-      . '<h2 style="margin:0;">Featured Enterprise Client References</h2>'
-      . '<a class="apex-btn apex-btn-secondary" href="/references">View All References</a>'
-      . '</div>'
-      . '<div class="apex-cards-grid">' . $cardsHtml . '</div>';
+      . '<section class="ax-cards-grid">' . $cardsHtml . '</section>'
+      . '<script>'
+      . 'function axSwitchPersona(btn, key){'
+      . 'document.querySelectorAll(".ax-persona-btn").forEach(function(b){b.classList.remove("active");});'
+      . 'btn.classList.add("active");'
+      . 'var t=document.getElementById("axHeroTitle"), l=document.getElementById("axHeroLead");'
+      . 'if(key==="procurement"){t.textContent="Verified Enterprise CMS Delivery & Referenceable Outcomes";l.textContent="Audited multi-site deployments, zero-trust identity federation, editorial governance workflows, and guaranteed production SLAs across Banking, Healthcare, and Global B2B.";}'
+      . 'else if(key==="cio"){t.textContent="Composable Cloud-Native Architecture Without Vendor Lock-In";l.textContent="Decoupled JSON:API delivery, SAML 2.0 / OIDC SSO federation, WCAG 2.1 AA compliance, and containerized high-availability orchestration.";}'
+      . 'else{t.textContent="Omnichannel Authoring, Governance & Rapid Site Assembly";l.textContent="No-code Layout Builder composition, reusable component libraries, 19-language localization workflows, and multi-stage editorial sign-off.";}'
+      . '}'
+      . '</script>';
 
     return [
       '#markup' => Markup::create($html),
@@ -204,17 +253,18 @@ class PortalController extends ControllerBase {
       $cardsHtml .= $this->renderReferenceCard($ref);
     }
     if ($cardsHtml === '') {
-      $cardsHtml = '<div class="apex-card"><p>No client references matched your filter.</p></div>';
+      $cardsHtml = '<div class="ax-panel"><p>No client references matched your filter.</p></div>';
     }
 
-    $html = '<form method="get" class="apex-filter-bar">'
+    $html = '<div class="ax-section-head"><h2>Client References &amp; Case Studies</h2></div>'
+      . '<form method="get" class="ax-filter-bar">'
       . '<input type="search" name="q" value="' . Html::escape((string) $request->query->get('q', '')) . '" placeholder="Search clients, scope, platforms..." />'
       . '<select name="industry">' . $optionsHtml . '</select>'
-      . '<button class="apex-btn" type="submit">Filter</button>'
-      . '<a class="apex-btn apex-btn-secondary" href="/references">Reset</a>'
-      . '<span style="margin-left:auto;font-size:12px;color:#6b6c7e;">Showing <strong>' . count($filtered) . '</strong> references</span>'
+      . '<button class="ax-btn ax-btn-primary" type="submit">Apply Filter</button>'
+      . '<a class="ax-btn ax-btn-outline" href="/references">Reset</a>'
+      . '<span style="margin-left:auto;font-size:12px;color:#64748b;">Showing <strong>' . count($filtered) . '</strong> enterprise references</span>'
       . '</form>'
-      . '<div class="apex-cards-grid">' . $cardsHtml . '</div>';
+      . '<div class="ax-cards-grid">' . $cardsHtml . '</div>';
 
     return [
       '#markup' => Markup::create($html),
@@ -256,16 +306,16 @@ class PortalController extends ControllerBase {
       if ($r->hasField('field_evidence_ref') && !$r->get('field_evidence_ref')->isEmpty()) {
         $refNode = $r->get('field_evidence_ref')->entity;
         if ($refNode) {
-          $refHtml = '<a href="' . Html::escape($refNode->toUrl()->toString()) . '">' . Html::escape($refNode->label()) . '</a>';
+          $refHtml = '<a href="' . Html::escape($refNode->toUrl()->toString()) . '" style="font-weight:600;text-decoration:none;">' . Html::escape($refNode->label()) . '</a>';
         }
       }
 
-      $badgeClass = $compliance === 'Out-of-the-Box' ? 'apex-badge-success' : 'apex-badge-info';
+      $badgeClass = $compliance === 'Out-of-the-Box' ? 'ax-pill-green' : 'ax-pill-blue';
       $rowsHtml .= '<tr>'
         . '<td><strong>' . $code . '</strong></td>'
-        . '<td><strong>' . Html::escape($cat) . '</strong><br><span style="font-size:11px;color:#6b6c7e;">' . $priority . '</span></td>'
-        . '<td><a href="' . $reqUrl . '"><strong>' . $title . '</strong></a><br><span style="font-size:12px;color:#55576b;">' . $desc . '</span><br><span style="font-size:12px;"><strong>Approach:</strong> ' . $approach . '</span></td>'
-        . '<td><span class="apex-badge ' . $badgeClass . '">' . $compliance . '</span></td>'
+        . '<td><strong>' . Html::escape($cat) . '</strong><br><span style="font-size:11px;color:#64748b;">' . $priority . '</span></td>'
+        . '<td><a href="' . $reqUrl . '" style="font-weight:700;text-decoration:none;">' . $title . '</a><br><span style="font-size:12px;color:#475569;">' . $desc . '</span><br><span style="font-size:12px;color:#0f172a;"><strong>Approach:</strong> ' . $approach . '</span></td>'
+        . '<td><span class="ax-pill ' . $badgeClass . '">' . $compliance . '</span></td>'
         . '<td>' . $refHtml . '</td>'
         . '<td><strong>' . $score . '%</strong></td>'
         . '</tr>';
@@ -277,17 +327,18 @@ class PortalController extends ControllerBase {
       $optionsHtml .= '<option value="' . Html::escape($cat) . '"' . $sel . '>' . Html::escape($cat) . '</option>';
     }
 
-    $html = '<form method="get" class="apex-filter-bar">'
+    $html = '<div class="ax-section-head"><h2>RFP Compliance &amp; Capability Matrix</h2></div>'
+      . '<form method="get" class="ax-filter-bar">'
       . '<select name="category">' . $optionsHtml . '</select>'
-      . '<button class="apex-btn" type="submit">Filter</button>'
-      . '<a class="apex-btn apex-btn-secondary" href="/rfp-matrix">Reset</a>'
-      . '<a class="apex-btn" style="margin-left:auto;" href="/rfp-matrix/export">Export CSV Matrix</a>'
+      . '<button class="ax-btn ax-btn-primary" type="submit">Filter</button>'
+      . '<a class="ax-btn ax-btn-outline" href="/rfp-matrix">Reset</a>'
+      . '<a class="ax-btn ax-btn-outline" style="margin-left:auto;" href="/rfp-matrix/export">Export CSV Matrix</a>'
       . '</form>'
-      . '<div class="apex-table-wrap"><table class="apex-table">'
+      . '<div class="ax-table-wrap"><table class="ax-table">'
       . '<thead><tr><th>Code</th><th>Category</th><th>Requirement &amp; Architecture</th><th>Compliance</th><th>Evidence Reference</th><th>Score</th></tr></thead>'
       . '<tbody>' . $rowsHtml . '</tbody>'
       . '</table></div>'
-      . '<p style="font-size:12px;color:#6b6c7e;margin-top:10px;">Showing ' . $count . ' mapped RFP requirements.</p>';
+      . '<p style="font-size:12px;color:#64748b;margin-top:12px;">Showing ' . $count . ' mapped RFP requirements.</p>';
 
     return [
       '#markup' => Markup::create($html),
@@ -337,26 +388,24 @@ class PortalController extends ControllerBase {
       $docCode = Html::escape($this->fieldVal($b, 'field_doc_code'));
       $version = Html::escape($this->fieldVal($b, 'field_version', 'v1.0'));
       $summary = Html::escape(strip_tags($this->fieldVal($b, 'body')));
-      if (strlen($summary) > 180) {
-        $summary = substr($summary, 0, 177) . '...';
-      }
-      $cards .= '<article class="apex-card">'
+      $cards .= '<article class="ax-card">'
         . '<div>'
-        . '<div style="display:flex;justify-content:space-between;align-items:center;">'
-        . '<span class="apex-badge apex-badge-info">' . $docCode . '</span>'
-        . '<span class="apex-badge apex-badge-success">' . $version . '</span>'
+        . '<div class="ax-card-top">'
+        . '<span class="ax-pill ax-pill-blue">' . $docCode . '</span>'
+        . '<span class="ax-pill ax-pill-green">' . $version . '</span>'
         . '</div>'
         . '<h3>' . $title . '</h3>'
-        . '<p style="font-size:13px;color:#55576b;">' . $summary . '</p>'
+        . '<p class="ax-card-desc">' . $summary . '</p>'
         . '</div>'
-        . '<div style="padding-top:10px;border-top:1px solid #e2e4ec;">'
-        . '<a class="apex-btn" href="' . $url . '">Read Brief</a>'
+        . '<div class="ax-card-foot">'
+        . '<span>Verified Proposal Collateral</span>'
+        . '<a class="ax-btn ax-btn-primary" href="' . $url . '">Read Brief</a>'
         . '</div>'
         . '</article>';
     }
 
     return [
-      '#markup' => Markup::create('<div class="apex-cards-grid">' . $cards . '</div>'),
+      '#markup' => Markup::create('<div class="ax-section-head"><h2>Solution Briefs &amp; Architecture Vault</h2></div><div class="ax-cards-grid">' . $cards . '</div>'),
       '#cache' => ['tags' => ['node_list']],
     ];
   }

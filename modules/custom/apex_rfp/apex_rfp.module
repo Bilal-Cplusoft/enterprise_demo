@@ -1,9 +1,3 @@
 <?php
 
 declare(strict_types=1);
-
-function apex_rfp_page_attachments(array &$attachments): void {
-  if (!\Drupal::service('router.admin_context')->isAdminRoute()) {
-    $attachments['#attached']['library'][] = 'apex_rfp/portal';
-  }
-}
