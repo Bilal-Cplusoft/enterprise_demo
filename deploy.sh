@@ -13,13 +13,14 @@ if [ "${1:-}" = "--reset" ]; then
   RESET_DATA=1
 fi
 
-docker build -t "${IMAGE_NAME}" .
-
 docker rm -f "${CONTAINER_NAME}" >/dev/null 2>&1 || true
+docker rmi -f "${IMAGE_NAME}" >/dev/null 2>&1 || true
 
 if [ "${RESET_DATA}" -eq 1 ]; then
   docker volume rm -f "${VOLUME_NAME}" >/dev/null 2>&1 || true
 fi
+
+docker build -t "${IMAGE_NAME}" .
 
 docker volume create "${VOLUME_NAME}" >/dev/null
 
