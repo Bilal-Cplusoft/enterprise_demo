@@ -244,8 +244,8 @@ a {
 .ax-workspace {
   flex: 1;
   min-width: 0;
+  width: 100%;
   padding: 24px 28px 44px;
-  max-width: 1360px;
 }
 
 .ax-page-head {
@@ -389,11 +389,14 @@ a {
   vertical-align: middle;
 }
 .ax-dist-label {
-  width: 210px;
+  width: 240px;
   font-size: 13px;
   font-weight: 500;
   color: var(--ax-text);
   padding-right: 16px;
+}
+.ax-dist-table td:nth-child(2) {
+  width: 100%;
 }
 .ax-dist-track {
   position: relative;
