@@ -1,23 +1,23 @@
-# Apex Enterprise CMS (Drupal 11 + SQLite)
+# Meridian Digital Hub (Drupal 11 + SQLite)
 
 ## Deploy
 ```bash
 chmod +x deploy.sh
 ./deploy.sh
 ```
-Reset demo data to initial state:
+Reset data:
 ```bash
 ./deploy.sh --reset
 ```
 
-## Portal URL
-- Site: http://127.0.0.1:2034
+## URLs
+- Portal: http://127.0.0.1:2034
 - Login: http://127.0.0.1:2034/user/login
-- JSON:API: http://127.0.0.1:2034/jsonapi/node/client_reference
+- Headless API: http://127.0.0.1:2034/jsonapi/node/business_unit
 
 ## Credentials
 | Role | Username | Password |
 |---|---|---|
-| Site Administrator | `admin` | `ApexAdmin!2026` |
-| Executive Reviewer | `exec_reviewer` | `ExecDemo!2026` |
-| Proposal Editor | `rfp_editor` | `EditorDemo!2026` |
+| Site Administrator | `admin` | `MeridianAdmin!2026` |
+| Governance Reviewer | `governance_lead` | `MeridianGov!2026` |
+| Division Editor | `content_editor` | `MeridianEdit!2026` |

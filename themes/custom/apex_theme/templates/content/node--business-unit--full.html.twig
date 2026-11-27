@@ -1,9 +1,9 @@
 <article class="ax-case-study">
   <div class="ax-cs-header">
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
-      <span class="ax-badge ax-badge-blue">{{ node.field_industry.entity.label }}</span>
+      <span class="ax-badge ax-badge-blue">{{ node.field_sector.entity.label }}</span>
       {% if node.isPublished() %}
-        <span class="ax-badge ax-badge-green">Verified &amp; Published</span>
+        <span class="ax-badge ax-badge-green">Active in Production</span>
       {% else %}
         <span class="ax-badge ax-badge-amber">In Editorial Review</span>
       {% endif %}
@@ -12,9 +12,9 @@
     <h1 class="ax-cs-title">{{ label }}</h1>
     <p class="ax-cs-subtitle">{{ node.field_portal_type.value }} · {{ node.field_platform.value }}</p>
     <div class="ax-cs-meta-strip">
-      <div><span>Users Served</span><strong>{{ node.field_users_served.value }}</strong></div>
-      <div><span>Measured SLA</span><strong>{{ node.field_uptime_sla.value }}</strong></div>
-      <div><span>Reference Sponsor</span><strong>{{ node.field_reference_contact.value }}</strong></div>
+      <div><span>Active Audience</span><strong>{{ node.field_users_served.value }}</strong></div>
+      <div><span>Measured Availability</span><strong>{{ node.field_uptime_sla.value }}</strong></div>
+      <div><span>Division Owner</span><strong>{{ node.field_division_owner.value }}</strong></div>
     </div>
   </div>
 
@@ -31,11 +31,11 @@
 
   <div class="ax-cs-grid">
     <section class="ax-panel">
-      <h3>Executive Summary</h3>
+      <h3>Portal Overview</h3>
       <div>{{ content.body }}</div>
     </section>
     <section class="ax-panel">
-      <h3>Implemented Capabilities</h3>
+      <h3>Enabled Platform Capabilities</h3>
       <div class="ax-cap-list">
         {% for item in node.field_capabilities %}
           <span class="ax-cap-chip">{{ item.entity.label }}</span>
@@ -43,18 +43,17 @@
       </div>
     </section>
     <section class="ax-panel">
-      <h3>Business Challenge</h3>
+      <h3>Operational Challenge</h3>
       <div>{{ content.field_challenge }}</div>
     </section>
     <section class="ax-panel">
-      <h3>Solution Architecture</h3>
+      <h3>Platform Implementation</h3>
       <div>{{ content.field_solution }}</div>
     </section>
   </div>
 
   <div style="display:flex;gap:10px;">
-    <a href="/references" class="ax-btn ax-btn-outline">Back to Client References</a>
-    <a href="/rfp-matrix" class="ax-btn ax-btn-primary">View Mapped RFP Requirements</a>
+    <a href="/units" class="ax-btn ax-btn-outline">Back to Division Portals</a>
+    <a href="/governance" class="ax-btn ax-btn-primary">View Governance Controls</a>
   </div>
 </article>
-

@@ -2,7 +2,7 @@ apex_rfp.overview:
   path: '/overview'
   defaults:
     _controller: '\Drupal\apex_rfp\Controller\PortalController::overview'
-    _title: 'Executive Dashboard'
+    _title: 'Workspace Dashboard'
   requirements:
     _permission: 'access content'
 
@@ -14,26 +14,26 @@ apex_rfp.analytics:
   requirements:
     _permission: 'access content'
 
-apex_rfp.references:
-  path: '/references'
+apex_rfp.units:
+  path: '/units'
   defaults:
-    _controller: '\Drupal\apex_rfp\Controller\PortalController::references'
-    _title: 'Client References'
+    _controller: '\Drupal\apex_rfp\Controller\PortalController::units'
+    _title: 'Division Portals'
   requirements:
     _permission: 'access content'
 
-apex_rfp.matrix:
-  path: '/rfp-matrix'
+apex_rfp.governance:
+  path: '/governance'
   defaults:
-    _controller: '\Drupal\apex_rfp\Controller\PortalController::matrix'
-    _title: 'RFP Compliance Matrix'
+    _controller: '\Drupal\apex_rfp\Controller\PortalController::governance'
+    _title: 'Governance & Controls'
   requirements:
     _permission: 'access content'
 
-apex_rfp.matrix_export:
-  path: '/rfp-matrix/export'
+apex_rfp.governance_export:
+  path: '/governance/export'
   defaults:
-    _controller: '\Drupal\apex_rfp\Controller\PortalController::exportMatrix'
+    _controller: '\Drupal\apex_rfp\Controller\PortalController::exportGovernance'
   requirements:
     _permission: 'access content'
 
@@ -41,6 +41,6 @@ apex_rfp.briefs:
   path: '/briefs'
   defaults:
     _controller: '\Drupal\apex_rfp\Controller\PortalController::briefs'
-    _title: 'Solution Briefs'
+    _title: 'Policy & Architecture Vault'
   requirements:
     _permission: 'access content'

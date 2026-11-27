@@ -1,6 +1,6 @@
-name: 'Apex RFP Portal'
+name: 'Apex Enterprise Hub'
 type: module
-description: 'Enterprise RFP Executive Demo views, KPIs, and compliance matrix.'
+description: 'Enterprise workspace dashboard, division portals, and governance controls.'
 package: Custom
 core_version_requirement: ^10 || ^11
 dependencies:

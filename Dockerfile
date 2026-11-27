@@ -30,10 +30,10 @@ RUN chmod +x /opt/docker/entrypoint.sh \
   && /opt/drupal/vendor/bin/drush site:install standard \
     --yes \
     --db-url=sqlite://localhost//var/www/data/portal.sqlite \
-    --site-name="Apex Enterprise DXP" \
+    --site-name="Meridian Digital Hub" \
     --account-name="admin" \
-    --account-pass="ApexAdmin!2026" \
-    --account-mail="admin@apex-portal.local" \
+    --account-pass="MeridianAdmin!2026" \
+    --account-mail="admin@meridian-hub.local" \
   && /opt/drupal/vendor/bin/drush theme:enable gin apex_theme -y \
   && /opt/drupal/vendor/bin/drush config:set system.theme default apex_theme -y \
   && /opt/drupal/vendor/bin/drush config:set system.theme admin gin -y \
@@ -54,7 +54,7 @@ RUN chmod +x /opt/docker/entrypoint.sh \
   && /opt/drupal/vendor/bin/drush cr \
   && cp /var/www/data/portal.sqlite /opt/seed/portal.sqlite \
   && cp -a /opt/drupal/web/sites/default/files /opt/seed/files \
-  && sha256sum /opt/seed/portal.sqlite /opt/drupal/web/themes/custom/apex_theme/css/theme.css | sha256sum | awk '{print $1}' > /opt/seed/.seed_id \
+  && sha256sum /opt/seed/portal.sqlite /opt/drupal/web/themes/custom/apex_theme/css/theme.css /opt/drupal/web/modules/custom/apex_rfp/src/Controller/PortalController.php | sha256sum | awk '{print $1}' > /opt/seed/.seed_id \
   && cp /opt/docker/settings.local.php /opt/drupal/web/sites/default/settings.local.php \
   && printf "\nif (file_exists(\$app_root . '/' . \$site_path . '/settings.local.php')) {\n  include \$app_root . '/' . \$site_path . '/settings.local.php';\n}\n" >> /opt/drupal/web/sites/default/settings.php \
   && rm -rf /var/www/data/* \
