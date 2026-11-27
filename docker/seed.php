@@ -89,7 +89,7 @@ ensure_vocab('control_domain', 'Governance Domain');
 $sectors = ensure_terms('sector', [
   'Wealth & Banking',
   'Clinical Operations',
-  'Industrial Aftermarket',
+  'Industrial Supply',
   'Civic Services',
   'Commercial Insurance',
   'Enterprise Connectivity',
@@ -102,8 +102,8 @@ $capabilities = ensure_terms('capability', [
   'Editorial Workflow',
   'Media DAM',
   'WCAG 2.1 AA',
-  'Kubernetes HA',
-  'SAP Integration',
+  'Container HA',
+  'ERP Integration',
   'Personalization',
   'Multilingual',
 ]);
@@ -199,8 +199,8 @@ $editorRole->save();
 if (!user_load_by_name('governance_lead')) {
   User::create([
     'name' => 'governance_lead',
-    'mail' => 'governance@meridian-hub.local',
-    'pass' => 'MeridianGov!2026',
+    'mail' => 'governance@portal.local',
+    'pass' => 'PortalGov!2026',
     'status' => 1,
     'roles' => ['governance_lead'],
   ])->save();
@@ -209,8 +209,8 @@ if (!user_load_by_name('governance_lead')) {
 if (!user_load_by_name('content_editor')) {
   User::create([
     'name' => 'content_editor',
-    'mail' => 'editor@meridian-hub.local',
-    'pass' => 'MeridianEdit!2026',
+    'mail' => 'editor@portal.local',
+    'pass' => 'PortalEdit!2026',
     'status' => 1,
     'roles' => ['content_editor'],
   ])->save();
@@ -218,9 +218,9 @@ if (!user_load_by_name('content_editor')) {
 
 $unitsData = [
   [
-    'title' => 'Meridian Wealth & Retail Banking',
+    'title' => 'Retail & Wealth Banking Division',
     'sector' => 'Wealth & Banking',
-    'region' => 'EMEA (Stockholm / London)',
+    'region' => 'EMEA Regional Operations',
     'platform' => 'Multi-Site Core + JSON:API Edge',
     'portal_type' => 'Customer & Advisor Workspace',
     'users' => '1.8M Customers & 14,000 Advisors',
@@ -229,17 +229,17 @@ $unitsData = [
     'm1l' => 'Faster Content Publishing',
     'm2v' => '$1.9M/yr',
     'm2l' => 'Infrastructure Cost Savings',
-    'body' => 'Unified 11 regional banking intranets and client wealth workspaces onto a single multi-tenant digital platform with FIDO2/OIDC single sign-on.',
+    'body' => 'Unified 11 regional banking intranets and client wealth workspaces onto a single multi-tenant digital platform with federated single sign-on.',
     'challenge' => 'Disconnected legacy portal instances slowed compliance disclaimer updates to 6-week cycles and created inconsistent advisor experiences.',
-    'solution' => 'Consolidated onto a containerized multi-site hub with automated editorial review workflows and real-time OpenAPI connectors to core banking.',
-    'owner' => 'Henrik Lindqvist — VP Digital Channels',
+    'solution' => 'Consolidated onto a containerized multi-site hub with automated editorial review workflows and real-time REST connectors to core banking systems.',
+    'owner' => 'VP of Digital Channels',
     'caps' => ['Multi-Site', 'Headless JSON:API', 'OIDC/SAML SSO', 'Editorial Workflow'],
     'state' => 'published',
   ],
   [
-    'title' => 'Meridian Clinical Care Network',
+    'title' => 'Clinical & Healthcare Network',
     'sector' => 'Clinical Operations',
-    'region' => 'North America (Boston / Chicago)',
+    'region' => 'North America Operations',
     'platform' => 'Enterprise Cloud + Media DAM',
     'portal_type' => 'Clinician Intranet & Protocol Hub',
     'users' => '92,000 Clinicians & 4,500 Clinics',
@@ -247,38 +247,38 @@ $unitsData = [
     'm1v' => '4.3x',
     'm1l' => 'Faster Protocol Discovery',
     'm2v' => '100%',
-    'm2l' => 'HIPAA Policy Auditability',
-    'body' => 'HIPAA-aligned clinical knowledge workspace, policy governance repository, and provider credentialing self-service across 38 regional hospitals.',
+    'm2l' => 'Policy Auditability',
+    'body' => 'Regulated clinical knowledge workspace, policy governance repository, and provider credentialing self-service across 38 regional hospitals.',
     'challenge' => 'Critical clinical procedures lived across fragmented file shares with no version sign-off trail or mobile shift-ready navigation.',
-    'solution' => 'Deployed centralized Media DAM with multi-stage clinical review workflows, indexed semantic search, and Okta SAML federation.',
-    'owner' => 'Dr. Elena Rostova — Chief Medical Information Officer',
+    'solution' => 'Deployed centralized Media DAM with multi-stage clinical review workflows, indexed semantic search, and SAML 2.0 identity federation.',
+    'owner' => 'Chief Medical Information Officer',
     'caps' => ['Media DAM', 'Editorial Workflow', 'Multi-Site', 'WCAG 2.1 AA'],
     'state' => 'published',
   ],
   [
-    'title' => 'Meridian Industrial Aftermarket',
-    'sector' => 'Industrial Aftermarket',
-    'region' => 'Global (Munich / Detroit / Tokyo)',
-    'platform' => 'B2B Commerce + SAP Connector',
-    'portal_type' => 'Global Dealer & Spare Parts Portal',
+    'title' => 'Industrial Supply & Dealer Hub',
+    'sector' => 'Industrial Supply',
+    'region' => 'Global Multi-Region',
+    'platform' => 'B2B Commerce + ERP Connector',
+    'portal_type' => 'Global Dealer & Parts Portal',
     'users' => '28,000 Dealers across 19 Languages',
     'sla' => '99.95%',
     'm1v' => '+34%',
     'm1l' => 'Self-Service Parts Revenue',
     'm2v' => '19',
     'm2l' => 'Localized Regional Hubs',
-    'body' => 'Global B2B dealer operations hub uniting engineering schematics, warranty claims, and SAP S/4HANA real-time spare-parts ordering.',
-    'challenge' => 'Regional dealers navigated 4 separate portals across EMEA, APAC, and Americas, driving manual order errors and slow warranty approvals.',
-    'solution' => 'Launched a 19-language partner portal with live SAP REST connectors, contract price lists, and automated dealer onboarding.',
-    'owner' => 'Marcus Weber — Global Director of Aftermarket Digital',
-    'caps' => ['Multilingual', 'SAP Integration', 'Headless JSON:API', 'Kubernetes HA'],
+    'body' => 'Global B2B dealer operations hub uniting engineering schematics, warranty claims, and real-time ERP spare-parts ordering.',
+    'challenge' => 'Regional dealers navigated 4 separate portals across regions, driving manual order errors and slow warranty approvals.',
+    'solution' => 'Launched a 19-language partner portal with live ERP REST connectors, contract price lists, and automated dealer onboarding.',
+    'owner' => 'Director of Aftermarket Digital',
+    'caps' => ['Multilingual', 'ERP Integration', 'Headless JSON:API', 'Container HA'],
     'state' => 'published',
   ],
   [
-    'title' => 'Meridian Civic & Regulatory Services',
+    'title' => 'Public & Civic Services Division',
     'sector' => 'Civic Services',
-    'region' => 'North America (Public Programs)',
-    'platform' => 'Cloud Gov-Ready Architecture',
+    'region' => 'Public Sector Operations',
+    'platform' => 'Cloud Compliance Architecture',
     'portal_type' => 'Constituent Licensing & Forms Hub',
     'users' => '3.4M Constituents & 6,200 Staff',
     'sla' => '99.98%',
@@ -289,14 +289,14 @@ $unitsData = [
     'body' => 'Modernized 24 public-facing service portals and licensing applications into a single accessible digital front door.',
     'challenge' => 'Legacy web applications failed accessibility audits and required engineering deployments for routine form and policy updates.',
     'solution' => 'Standardized reusable page templates, dynamic conditional forms, and immutable audit logging across all 24 service lines.',
-    'owner' => 'Sandra Alverez — Deputy Director, Digital Services',
-    'caps' => ['WCAG 2.1 AA', 'Multi-Site', 'OIDC/SAML SSO', 'Kubernetes HA'],
+    'owner' => 'Director of Digital Services',
+    'caps' => ['WCAG 2.1 AA', 'Multi-Site', 'OIDC/SAML SSO', 'Container HA'],
     'state' => 'published',
   ],
   [
-    'title' => 'Meridian Underwriting & Brokers',
+    'title' => 'Insurance & Underwriting Hub',
     'sector' => 'Commercial Insurance',
-    'region' => 'UK & Ireland (London)',
+    'region' => 'UK & Ireland Operations',
     'platform' => 'Enterprise Portal + Policy API',
     'portal_type' => 'Broker Extranet & Policyholder Hub',
     'users' => '18,500 Brokers & 650K Policyholders',
@@ -305,18 +305,18 @@ $unitsData = [
     'm1l' => 'Faster Quote Turnaround',
     'm2v' => '84%',
     'm2l' => 'Paperless Policy Delivery',
-    'body' => 'Real-time quote-bind-issue broker workspace and policyholder self-service portal synchronized with Guidewire PolicyCenter.',
+    'body' => 'Real-time quote-bind-issue broker workspace and policyholder self-service portal synchronized with core policy administration systems.',
     'challenge' => 'Independent brokers waited up to 48 hours for policy endorsements and lacked unified visibility into commission statements.',
-    'solution' => 'Built role-segmented dashboard workspaces with Guidewire REST synchronization, automated document packs, and targeted alerts.',
-    'owner' => 'Claire Bennett — Head of Broker Platforms',
+    'solution' => 'Built role-segmented dashboard workspaces with core policy REST synchronization, automated document packs, and targeted alerts.',
+    'owner' => 'Head of Partner Platforms',
     'caps' => ['Personalization', 'Headless JSON:API', 'Media DAM', 'OIDC/SAML SSO'],
     'state' => 'published',
   ],
   [
-    'title' => 'Meridian Enterprise Fiber & Cloud',
+    'title' => 'Enterprise Connectivity & Cloud',
     'sector' => 'Enterprise Connectivity',
-    'region' => 'APAC (Singapore / Sydney)',
-    'platform' => 'Headless CMS + Next.js Edge',
+    'region' => 'APAC Regional Operations',
+    'platform' => 'Headless CMS + Decoupled Web Edge',
     'portal_type' => 'Enterprise Account & SLA Portal',
     'users' => '12,000 Enterprise Accounts',
     'sla' => '99.99%',
@@ -324,11 +324,11 @@ $unitsData = [
     'm1l' => 'Drop in CMS Dev Tickets',
     'm2v' => '11x',
     'm2l' => 'Release Cadence Increase',
-    'body' => 'Hybrid headless account portal powering fiber provisioning tracking, live SLA telemetry, and billing dispute resolution.',
-    'challenge' => 'Product marketing teams depended on engineering sprints for solution page updates while enterprise clients lacked unified SLA visibility.',
-    'solution' => 'Combined headless JSON:API content delivery with decoupled frontend widgets for live SLA telemetry and targeted announcements.',
-    'owner' => 'Daniel Tan — Head of Enterprise Platforms',
-    'caps' => ['Headless JSON:API', 'Personalization', 'Kubernetes HA'],
+    'body' => 'Hybrid headless account portal powering service provisioning tracking, live availability telemetry, and billing dispute resolution.',
+    'challenge' => 'Product teams depended on engineering sprints for solution page updates while enterprise clients lacked unified SLA visibility.',
+    'solution' => 'Combined headless JSON:API content delivery with decoupled frontend widgets for live service telemetry and targeted announcements.',
+    'owner' => 'Head of Enterprise Platforms',
+    'caps' => ['Headless JSON:API', 'Personalization', 'Container HA'],
     'state' => 'draft',
   ],
 ];
@@ -362,14 +362,14 @@ foreach ($unitsData as $item) {
 }
 
 $controlsData = [
-  ['CTRL-IAM-01', 'Identity & Access', 'Federated SSO (SAML 2.0, OIDC, MFA) & Granular RBAC', 'Centralized authentication across Okta and Entra ID with division-scoped permissions and session policies.', 'Tier 1 Critical', 'Native Platform', 'SAML 2.0 and OpenID Connect identity mapping with automated group-to-role provisioning.', 98, 'Meridian Wealth & Retail Banking'],
-  ['CTRL-PUB-02', 'Omnichannel Publishing', 'Visual Page Composition, Reusable Blocks & Segmentation', 'Empower regional editors to assemble responsive pages, preview audience variants, and schedule campaigns.', 'Tier 1 Critical', 'Native Platform', 'Layout Builder templates paired with design system tokens and role-based audience rules.', 94, 'Meridian Civic & Regulatory Services'],
-  ['CTRL-API-03', 'Headless & APIs', 'Decoupled Content Delivery (JSON:API) & Event Hooks', 'Serve structured content to web, mobile, and partner portals without coupling frontend releases to core updates.', 'Tier 1 Critical', 'Native Platform', 'Standardized JSON:API endpoints (/jsonapi) with asynchronous webhook dispatchers.', 91, 'Meridian Enterprise Fiber & Cloud'],
-  ['CTRL-GOV-04', 'Editorial Governance', 'Multi-Stage Approval Workflows & Revision Auditability', 'Enforce compliance, legal, and division-head sign-off before publishing regulated content or policies.', 'Tier 1 Critical', 'Native Platform', 'Three-stage editorial moderation states with full revision diffs and role-gated publishing.', 96, 'Meridian Clinical Care Network'],
-  ['CTRL-ERP-05', 'ERP & Core Integrations', 'Bi-Directional SAP S/4HANA, CRM & Core Banking Sync', 'Synchronize inventory, contract pricing, and customer entitlements with circuit-breaker resilience.', 'Tier 2 High', 'Custom Connector', 'Asynchronous queue workers and REST/OData integration services with retry policies.', 84, 'Meridian Industrial Aftermarket'],
-  ['CTRL-UX-06', 'Accessibility & Localization', 'WCAG 2.1 Level AA & 19-Language Translation Pipelines', 'Ensure keyboard navigation, screen-reader landmarks, and parallel regional translation workflows.', 'Tier 1 Critical', 'Native Platform', 'Accessible semantic templates paired with XLIFF localization export and side-by-side review.', 92, 'Meridian Civic & Regulatory Services'],
-  ['CTRL-OPS-07', 'Cloud Reliability', 'Active-Active Containerized Orchestration & 99.95%+ SLA', 'Operate stateless application nodes with OPcache, automated backups, and rolling zero-downtime updates.', 'Tier 2 High', 'Native Platform', 'Hardened Apache/PHP containers with health probes and automated database snapshots.', 97, 'Meridian Wealth & Retail Banking'],
-  ['CTRL-SRC-08', 'Knowledge & Search', 'Faceted Enterprise Search & Controlled Asset Indexing', 'Deliver sub-150ms search across tens of thousands of clinical, technical, and policy documents.', 'Tier 2 High', 'Custom Connector', 'Indexed taxonomy facets paired with structured metadata extraction and permission trimming.', 86, 'Meridian Clinical Care Network'],
+  ['CTRL-IAM-01', 'Identity & Access', 'Federated SSO (SAML 2.0, OIDC, MFA) & Granular RBAC', 'Centralized authentication across enterprise identity providers with division-scoped permissions and session policies.', 'Tier 1 Critical', 'Native Platform', 'SAML 2.0 and OpenID Connect identity mapping with automated group-to-role provisioning.', 98, 'Retail & Wealth Banking Division'],
+  ['CTRL-PUB-02', 'Omnichannel Publishing', 'Visual Page Composition, Reusable Blocks & Segmentation', 'Empower regional editors to assemble responsive pages, preview audience variants, and schedule campaigns.', 'Tier 1 Critical', 'Native Platform', 'Layout Builder templates paired with design system tokens and role-based audience rules.', 94, 'Public & Civic Services Division'],
+  ['CTRL-API-03', 'Headless & APIs', 'Decoupled Content Delivery (JSON:API) & Event Hooks', 'Serve structured content to web, mobile, and partner portals without coupling frontend releases to core updates.', 'Tier 1 Critical', 'Native Platform', 'Standardized JSON:API endpoints (/jsonapi) with asynchronous webhook dispatchers.', 91, 'Enterprise Connectivity & Cloud'],
+  ['CTRL-GOV-04', 'Editorial Governance', 'Multi-Stage Approval Workflows & Revision Auditability', 'Enforce compliance, legal, and division-head sign-off before publishing regulated content or policies.', 'Tier 1 Critical', 'Native Platform', 'Three-stage editorial moderation states with full revision diffs and role-gated publishing.', 96, 'Clinical & Healthcare Network'],
+  ['CTRL-ERP-05', 'ERP & Core Integrations', 'Bi-Directional ERP, CRM & Core System Sync', 'Synchronize inventory, contract pricing, and customer entitlements with circuit-breaker resilience.', 'Tier 2 High', 'Custom Connector', 'Asynchronous queue workers and REST/OData integration services with retry policies.', 84, 'Industrial Supply & Dealer Hub'],
+  ['CTRL-UX-06', 'Accessibility & Localization', 'WCAG 2.1 Level AA & 19-Language Translation Pipelines', 'Ensure keyboard navigation, screen-reader landmarks, and parallel regional translation workflows.', 'Tier 1 Critical', 'Native Platform', 'Accessible semantic templates paired with XLIFF localization export and side-by-side review.', 92, 'Public & Civic Services Division'],
+  ['CTRL-OPS-07', 'Cloud Reliability', 'Active-Active Containerized Orchestration & 99.95%+ SLA', 'Operate stateless application nodes with OPcache, automated backups, and rolling zero-downtime updates.', 'Tier 2 High', 'Native Platform', 'Hardened Apache/PHP containers with health probes and automated database snapshots.', 97, 'Retail & Wealth Banking Division'],
+  ['CTRL-SRC-08', 'Knowledge & Search', 'Faceted Enterprise Search & Controlled Asset Indexing', 'Deliver sub-150ms search across tens of thousands of clinical, technical, and policy documents.', 'Tier 2 High', 'Custom Connector', 'Indexed taxonomy facets paired with structured metadata extraction and permission trimming.', 86, 'Clinical & Healthcare Network'],
 ];
 
 foreach ($controlsData as $c) {
@@ -390,10 +390,10 @@ foreach ($controlsData as $c) {
 }
 
 $briefsData = [
-  ['POL-ARC-101', 'v3.2', 'Global Cloud Topology & High-Availability Standard', 'Production architecture blueprint covering WAF ingress, stateless container scaling, edge caching, Headless JSON:API routing, and RPO < 15m disaster recovery runbooks.'],
-  ['POL-SEC-204', 'v4.1', 'Zero-Trust Identity, SOC 2 Type II & GDPR Controls', 'Enterprise security baseline detailing SAML/OIDC federation, TLS 1.3 encryption, least-privilege RBAC governance, and automated vulnerability scanning.'],
+  ['POL-ARC-101', 'v3.2', 'Global Cloud Topology & High-Availability Standard', 'Production architecture blueprint covering edge ingress, stateless container scaling, caching, Headless JSON:API routing, and RPO < 15m disaster recovery runbooks.'],
+  ['POL-SEC-204', 'v4.1', 'Zero-Trust Identity & Compliance Controls', 'Enterprise security baseline detailing SAML/OIDC federation, TLS 1.3 encryption, least-privilege RBAC governance, and automated container vulnerability scanning.'],
   ['POL-UX-309', 'v2.0', 'Enterprise Design System & WCAG 2.1 AA Playbook', 'Shared UI component standards, accessible contrast tokens, semantic landmark rules, and 19-language editorial localization guidelines.'],
-  ['POL-INT-412', 'v1.8', 'ERP, Core Banking & Legacy Portal Integration Guide', 'Event-driven integration patterns for SAP S/4HANA, Guidewire, and CRM platforms along with automated URL redirect preservation.'],
+  ['POL-INT-412', 'v1.8', 'ERP, Core Banking & Legacy Portal Integration Guide', 'Event-driven integration patterns for enterprise ERP, policy administration, and CRM platforms along with automated URL redirect preservation.'],
 ];
 
 foreach ($briefsData as $b) {
@@ -456,8 +456,8 @@ foreach ($menuLinks as $link) {
 }
 
 \Drupal::configFactory()->getEditable('system.site')
-  ->set('name', 'Meridian Digital Hub')
-  ->set('slogan', 'Enterprise Workplace & Partner Portal')
+  ->set('name', 'Enterprise Digital Hub')
+  ->set('slogan', 'Generic Multi-Division Portal Template')
   ->set('page.front', '/overview')
   ->save();
 

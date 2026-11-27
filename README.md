@@ -1,4 +1,4 @@
-# Meridian Digital Hub (Drupal 11 + SQLite)
+# Enterprise Digital Hub (Drupal 11 + SQLite)
 
 ## Deploy
 ```bash
@@ -11,13 +11,13 @@ Reset data:
 ```
 
 ## URLs
-- Portal: http://127.0.0.1:2034
-- Login: http://127.0.0.1:2034/user/login
-- Headless API: http://127.0.0.1:2034/jsonapi/node/business_unit
+- Portal: http://ec2-13-57-227-183.us-west-1.compute.amazonaws.com:2034/
+- Login: http://ec2-13-57-227-183.us-west-1.compute.amazonaws.com:2034/user/login
+- Headless API: http://ec2-13-57-227-183.us-west-1.compute.amazonaws.com:2034/jsonapi/node/business_unit
 
 ## Credentials
 | Role | Username | Password |
 |---|---|---|
-| Site Administrator | `admin` | `MeridianAdmin!2026` |
-| Governance Reviewer | `governance_lead` | `MeridianGov!2026` |
-| Division Editor | `content_editor` | `MeridianEdit!2026` |
+| Site Administrator | `admin` | `PortalAdmin!2026` |
+| Governance Reviewer | `governance_lead` | `PortalGov!2026` |
+| Division Editor | `content_editor` | `PortalEdit!2026` |

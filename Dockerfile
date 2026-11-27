@@ -30,10 +30,10 @@ RUN chmod +x /opt/docker/entrypoint.sh \
   && /opt/drupal/vendor/bin/drush site:install standard \
     --yes \
     --db-url=sqlite://localhost//var/www/data/portal.sqlite \
-    --site-name="Meridian Digital Hub" \
+    --site-name="Enterprise Digital Hub" \
     --account-name="admin" \
-    --account-pass="MeridianAdmin!2026" \
-    --account-mail="admin@meridian-hub.local" \
+    --account-pass="PortalAdmin!2026" \
+    --account-mail="admin@portal.local" \
   && /opt/drupal/vendor/bin/drush theme:enable gin apex_theme -y \
   && /opt/drupal/vendor/bin/drush config:set system.theme default apex_theme -y \
   && /opt/drupal/vendor/bin/drush config:set system.theme admin gin -y \
