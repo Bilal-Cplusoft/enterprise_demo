@@ -1,0 +1,38 @@
+apex_rfp.overview:
+  path: '/overview'
+  defaults:
+    _controller: '\Drupal\apex_rfp\Controller\PortalController::overview'
+    _title: 'Executive Overview'
+  requirements:
+    _permission: 'access content'
+
+apex_rfp.references:
+  path: '/references'
+  defaults:
+    _controller: '\Drupal\apex_rfp\Controller\PortalController::references'
+    _title: 'Client References & Case Studies'
+  requirements:
+    _permission: 'access content'
+
+apex_rfp.matrix:
+  path: '/rfp-matrix'
+  defaults:
+    _controller: '\Drupal\apex_rfp\Controller\PortalController::matrix'
+    _title: 'RFP Compliance Matrix'
+  requirements:
+    _permission: 'access content'
+
+apex_rfp.matrix_export:
+  path: '/rfp-matrix/export'
+  defaults:
+    _controller: '\Drupal\apex_rfp\Controller\PortalController::exportMatrix'
+  requirements:
+    _permission: 'access content'
+
+apex_rfp.briefs:
+  path: '/briefs'
+  defaults:
+    _controller: '\Drupal\apex_rfp\Controller\PortalController::briefs'
+    _title: 'Executive Briefs & Architecture Vault'
+  requirements:
+    _permission: 'access content'

@@ -1,0 +1,238 @@
+.apex-hero {
+  background: linear-gradient(125deg, #1b254b 0%, #0b5fff 100%);
+  color: #ffffff;
+  border-radius: 8px;
+  padding: 28px 32px;
+  margin-bottom: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.apex-hero-eyebrow {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 999px;
+  padding: 3px 12px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.apex-hero h2 {
+  color: #ffffff;
+  margin: 0 0 8px;
+  font-size: 26px;
+  line-height: 1.25;
+}
+.apex-hero p {
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0;
+  max-width: 680px;
+}
+.apex-hero-score {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 8px;
+  padding: 16px 22px;
+  min-width: 210px;
+}
+.apex-hero-score .num {
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.1;
+  margin: 4px 0;
+}
+
+.apex-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+.apex-kpi-card {
+  background: #ffffff;
+  border: 1px solid #e2e4ec;
+  border-radius: 8px;
+  padding: 18px 20px;
+  box-shadow: 0 1px 3px rgba(27, 37, 75, 0.06);
+}
+.apex-kpi-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #6b6c7e;
+}
+.apex-kpi-value {
+  font-size: 28px;
+  font-weight: 800;
+  color: #1b254b;
+  margin: 6px 0 4px;
+}
+.apex-kpi-sub {
+  font-size: 12px;
+  color: #287d3c;
+  font-weight: 600;
+}
+
+.apex-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 28px;
+}
+.apex-card {
+  background: #ffffff;
+  border: 1px solid #e2e4ec;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 1px 3px rgba(27, 37, 75, 0.06);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.apex-card h3 {
+  margin: 8px 0 4px;
+  font-size: 18px;
+}
+.apex-card-meta {
+  font-size: 12px;
+  color: #0b5fff;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.apex-metrics-box {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  background: #f4f5f8;
+  padding: 10px 12px;
+  border-radius: 6px;
+  margin: 12px 0;
+}
+.apex-metric-val {
+  font-size: 16px;
+  font-weight: 800;
+  color: #1b254b;
+}
+.apex-metric-lbl {
+  font-size: 11px;
+  color: #6b6c7e;
+}
+.apex-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.apex-badge-info {
+  background: #eef3ff;
+  color: #0b5fff;
+  border: 1px solid #c3d3f2;
+}
+.apex-badge-success {
+  background: #edf7ed;
+  color: #287d3c;
+  border: 1px solid #b7dfb9;
+}
+.apex-badge-warn {
+  background: #fff4ec;
+  color: #b95000;
+  border: 1px solid #f7cba8;
+}
+.apex-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.apex-tag {
+  font-size: 11px;
+  background: #f1f2f5;
+  color: #4b4d5e;
+  border: 1px solid #dfe1ea;
+  border-radius: 4px;
+  padding: 2px 7px;
+  font-weight: 600;
+}
+.apex-btn {
+  display: inline-block;
+  background: #0b5fff;
+  color: #ffffff !important;
+  text-decoration: none;
+  padding: 7px 14px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+}
+.apex-btn:hover {
+  background: #004ad7;
+}
+.apex-btn-secondary {
+  background: #ffffff;
+  color: #1b254b !important;
+  border: 1px solid #c9ccd8;
+}
+.apex-filter-bar {
+  background: #ffffff;
+  border: 1px solid #e2e4ec;
+  border-radius: 8px;
+  padding: 14px 18px;
+  margin-bottom: 20px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.apex-filter-bar select,
+.apex-filter-bar input {
+  padding: 7px 10px;
+  border: 1px solid #c9ccd8;
+  border-radius: 4px;
+  font-size: 13px;
+}
+.apex-table-wrap {
+  background: #ffffff;
+  border: 1px solid #e2e4ec;
+  border-radius: 8px;
+  overflow-x: auto;
+}
+.apex-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.apex-table th {
+  background: #f4f5f8;
+  text-align: left;
+  padding: 12px 14px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #5b5d70;
+  border-bottom: 1px solid #e2e4ec;
+}
+.apex-table td {
+  padding: 13px 14px;
+  border-bottom: 1px solid #e2e4ec;
+  vertical-align: top;
+}
+.apex-section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 12px 0 14px;
+}
+@media (max-width: 960px) {
+  .apex-kpi-grid { grid-template-columns: repeat(2, 1fr); }
+  .apex-cards-grid { grid-template-columns: 1fr; }
+}

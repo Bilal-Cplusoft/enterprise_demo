@@ -1,0 +1,9 @@
+name: 'Apex RFP Portal'
+type: module
+description: 'Enterprise RFP Executive Demo views, KPIs, and compliance matrix.'
+package: Custom
+core_version_requirement: ^10 || ^11
+dependencies:
+  - drupal:node
+  - drupal:taxonomy
+  - drupal:content_moderation

@@ -1,0 +1,5 @@
+portal:
+  version: 1.0
+  css:
+    theme:
+      css/apex_rfp.css: {}
