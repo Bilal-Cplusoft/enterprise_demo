@@ -2,7 +2,15 @@ apex_rfp.overview:
   path: '/overview'
   defaults:
     _controller: '\Drupal\apex_rfp\Controller\PortalController::overview'
-    _title: 'Executive Overview'
+    _title: 'Executive Dashboard'
+  requirements:
+    _permission: 'access content'
+
+apex_rfp.analytics:
+  path: '/analytics'
+  defaults:
+    _controller: '\Drupal\apex_rfp\Controller\PortalController::analytics'
+    _title: 'Analytics & Insights'
   requirements:
     _permission: 'access content'
 
@@ -10,7 +18,7 @@ apex_rfp.references:
   path: '/references'
   defaults:
     _controller: '\Drupal\apex_rfp\Controller\PortalController::references'
-    _title: 'Client References & Case Studies'
+    _title: 'Client References'
   requirements:
     _permission: 'access content'
 
@@ -33,6 +41,6 @@ apex_rfp.briefs:
   path: '/briefs'
   defaults:
     _controller: '\Drupal\apex_rfp\Controller\PortalController::briefs'
-    _title: 'Executive Briefs & Architecture Vault'
+    _title: 'Solution Briefs'
   requirements:
     _permission: 'access content'

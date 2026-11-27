@@ -1,13 +1,13 @@
 <article class="ax-case-study">
   <div class="ax-cs-header">
-    <div class="ax-cs-badges">
-      <span class="ax-pill ax-pill-blue">{{ node.field_industry.entity.label }}</span>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <span class="ax-badge ax-badge-blue">{{ node.field_industry.entity.label }}</span>
       {% if node.isPublished() %}
-        <span class="ax-pill ax-pill-green">Verified &amp; Published</span>
+        <span class="ax-badge ax-badge-green">Verified &amp; Published</span>
       {% else %}
-        <span class="ax-pill ax-pill-amber">In Editorial Review</span>
+        <span class="ax-badge ax-badge-amber">In Editorial Review</span>
       {% endif %}
-      <span class="ax-pill ax-pill-slate">{{ node.field_region.value }}</span>
+      <span class="ax-badge ax-badge-slate">{{ node.field_region.value }}</span>
     </div>
     <h1 class="ax-cs-title">{{ label }}</h1>
     <p class="ax-cs-subtitle">{{ node.field_portal_type.value }} · {{ node.field_platform.value }}</p>
@@ -32,7 +32,7 @@
   <div class="ax-cs-grid">
     <section class="ax-panel">
       <h3>Executive Summary</h3>
-      <div class="ax-prose">{{ content.body }}</div>
+      <div>{{ content.body }}</div>
     </section>
     <section class="ax-panel">
       <h3>Implemented Capabilities</h3>
@@ -44,16 +44,17 @@
     </section>
     <section class="ax-panel">
       <h3>Business Challenge</h3>
-      <div class="ax-prose">{{ content.field_challenge }}</div>
+      <div>{{ content.field_challenge }}</div>
     </section>
     <section class="ax-panel">
       <h3>Solution Architecture</h3>
-      <div class="ax-prose">{{ content.field_solution }}</div>
+      <div>{{ content.field_solution }}</div>
     </section>
   </div>
 
-  <div class="ax-cs-actions">
+  <div style="display:flex;gap:10px;">
     <a href="/references" class="ax-btn ax-btn-outline">Back to Client References</a>
     <a href="/rfp-matrix" class="ax-btn ax-btn-primary">View Mapped RFP Requirements</a>
   </div>
 </article>
+

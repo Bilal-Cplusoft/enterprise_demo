@@ -37,6 +37,7 @@ RUN chmod +x /opt/docker/entrypoint.sh \
   && /opt/drupal/vendor/bin/drush theme:enable gin apex_theme -y \
   && /opt/drupal/vendor/bin/drush config:set system.theme default apex_theme -y \
   && /opt/drupal/vendor/bin/drush config:set system.theme admin gin -y \
+  && /opt/drupal/vendor/bin/drush config:set system.performance css.preprocess 0 -y \
   && /opt/drupal/vendor/bin/drush config:set gin.settings preset_accent_color blue -y \
   && /opt/drupal/vendor/bin/drush config:set gin.settings enable_darkmode "1" -y \
   && /opt/drupal/vendor/bin/drush en -y \
@@ -53,6 +54,7 @@ RUN chmod +x /opt/docker/entrypoint.sh \
   && /opt/drupal/vendor/bin/drush cr \
   && cp /var/www/data/portal.sqlite /opt/seed/portal.sqlite \
   && cp -a /opt/drupal/web/sites/default/files /opt/seed/files \
+  && sha256sum /opt/seed/portal.sqlite /opt/drupal/web/themes/custom/apex_theme/css/theme.css | sha256sum | awk '{print $1}' > /opt/seed/.seed_id \
   && cp /opt/docker/settings.local.php /opt/drupal/web/sites/default/settings.local.php \
   && printf "\nif (file_exists(\$app_root . '/' . \$site_path . '/settings.local.php')) {\n  include \$app_root . '/' . \$site_path . '/settings.local.php';\n}\n" >> /opt/drupal/web/sites/default/settings.php \
   && rm -rf /var/www/data/* \

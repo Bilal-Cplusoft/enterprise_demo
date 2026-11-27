@@ -449,9 +449,8 @@ foreach ($nodes as $node) {
 $menuLinks = [
   ['Executive Overview', 'internal:/overview', -10],
   ['Client References', 'internal:/references', -8],
-  ['RFP Matrix', 'internal:/rfp-matrix', -6],
-  ['Executive Briefs', 'internal:/briefs', -4],
-  ['JSON:API Feed', 'internal:/jsonapi/node/client_reference', -2],
+  ['RFP Compliance', 'internal:/rfp-matrix', -6],
+  ['Solution Briefs', 'internal:/briefs', -4],
 ];
 foreach ($menuLinks as $link) {
   MenuLinkContent::create([
